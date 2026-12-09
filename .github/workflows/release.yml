@@ -15,6 +15,10 @@ permissions:
   id-token: write
 jobs:
   release:
+    # [wechat-fork] 本仓库不发 npm：包名 dsh-fish-soul 与版本号都归上游，
+    # 照上游逻辑跑会在「版本号」那步撞上「npm 已有此版本、但本仓库没有对应 tag」
+    # 而报红。fork 里直接跳过这个 job（保留文件本身，测试套件仍在用它）。
+    if: github.repository == 'Britneycode/dsh-fish-soul'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

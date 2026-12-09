@@ -36,6 +36,7 @@
 | `lib/panel.css` | 修改 | 已改动 | `.fs-wechat-pick`：微信白名单勾选列表的滚动样式 |
 | `test/client-lint.mjs` | 修改 | 已改动 | 允许新的 `client.wechat.js` 分块通过 lint；平台子页签断言加上「微信」 |
 | `test/reply-window.mjs` | 修改 | 已改动 | `config-schema.js` 里现在有 QQ + 微信两行 `replyWindowMinutes`，断言从 1 改成 2 |
+| `.github/workflows/release.yml` | 修改 | 已改动 | fork 不发 npm：`release` job 加 `if: github.repository == 'Britneycode/dsh-fish-soul'`，其余（含本地发版链路）原样保留 |
 
 ## 不需要合并、但 fork 里独有的文件
 
