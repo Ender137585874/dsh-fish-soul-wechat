@@ -25,11 +25,11 @@ const pkgVer = pkg.version;
 assert.ok(!/\bv\d+\.\d+\.\d+\b/.test(pkg.description ?? ''), 'package.json 的 description 不许再硬编码版本号，避免 npm 展示过期版本');
 
 const cl = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
-const clMatch = cl.match(/^- v(\d+\.\d+\.\d+)：/m);
+const clMatch = cl.match(/^- v(\d+\.\d+\.\d+(?:\.\d+)?)：/m);
 const clVer = clMatch ? clMatch[1] : '';
 
 const readme = readFileSync(join(root, 'README.md'), 'utf8');
-const rmMatch = readme.match(/版本 \*\*(\d+\.\d+\.\d+)\*\*/);
+const rmMatch = readme.match(/版本 \*\*(\d+\.\d+\.\d+(?:\.\d+)?)\*\*/);
 const rmVer = rmMatch ? rmMatch[1] : '';
 
 const bad = [];
@@ -51,8 +51,8 @@ const LEGACY_SECTIONS = new Set([
 	'0.19.23' // 本规则确立时这三版已经写过内部验收状态
 ]);
 {
-	const latestStart = cl.search(/^- v\d+\.\d+\.\d+：/m);
-	const afterLatest = cl.slice(latestStart + 1).search(/^- v\d+\.\d+\.\d+：/m);
+	const latestStart = cl.search(/^- v\d+\.\d+\.\d+(?:\.\d+)?：/m);
+	const afterLatest = cl.slice(latestStart + 1).search(/^- v\d+\.\d+\.\d+(?:\.\d+)?：/m);
 	const latest = afterLatest < 0 ? cl.slice(latestStart) : cl.slice(latestStart, latestStart + 1 + afterLatest);
 	if (!LEGACY_SECTIONS.has(pkgVer)) {
 		const leaks = [...latest.matchAll(/^.*(?:\[未验证\]|\[已验证\]|没在真机|未在真机|真机没跑|没有真机验证).*$/gm)].map((m) => m[0].trim());
