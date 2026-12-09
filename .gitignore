@@ -1,0 +1,49 @@
+node_modules/
+*.log
+.DS_Store
+test/eval/reports/
+
+# 本地设计文档，不进仓库
+DESIGN-fish-soul.md
+dsh_fish_soul_deepseek_harness.html
+dsh_fish_soul_ui_design.md
+douyin-adapter-plan.md
+
+# 抖音抓包原始数据（解出来是真实 uid / sec_uid，别进仓库）
+probe-*/
+
+# 抖音群聊实测文档 + 只读探测脚本（含真实群名 / 真实昵称，不进仓库）
+docs/douyin-group-probe.md
+# 本机探针/解析脚本（含真实群名 / 昵称 / uid / 会话 ID，不进仓库）
+# ⚠️ 用通配而不是逐个列：主人会不断新建这类脚本，逐个列永远追不上。
+#    gitignore 对**已跟踪**的文件无效 ⇒ 已进仓库的 scripts/probe-per-agent*.mjs、check-rings.mjs 不受影响。
+#    check-* 故意不收通配：scripts/check-rings.mjs 是要进仓库的检查脚本，通配会挡住同类新文件。
+scripts/probe-*.mjs
+scripts/parse-*.mjs
+scripts/verify-*.mjs
+scripts/find-*.mjs
+scripts/diag-*.mjs
+scripts/dump-*.mjs
+scripts/check-mention-who.mjs
+# 其他本机临时探针脚本
+scripts/_watch-live.mjs
+scripts/_livecheck*.mjs
+.alma/
+.alma-snapshots
+
+# AI 交接文档：只在本机，不进公开仓库（含本机路径 / 半成品状态 / 内部复盘）
+# 想推某个月的复盘：git add -f history/2026-12.md
+AGENTS.md
+PROJECT_INDEX.md
+docs/handoff.md
+docs/architecture.md
+docs/runbook.md
+docs/decisions/
+docs/risks.md
+history/
+
+# 本地基准测试产物，不进仓库
+.benchmark/
+.rd.mjs
+.revert-pr96.cjs
+commit-msg-*.txt

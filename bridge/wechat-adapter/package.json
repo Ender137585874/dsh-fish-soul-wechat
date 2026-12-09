@@ -1,0 +1,17 @@
+{
+  "name": "wechat-adapter",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "把 agent-wechat 的 /v1 事件转成 OneBot 11 —— 微信侧的协议端（对应 QQ 的 SnowLuma/NapCat）",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

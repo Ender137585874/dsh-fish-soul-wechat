@@ -1,0 +1,23 @@
+{
+  "native": {
+    "baseUrl": "http://127.0.0.1:6174/v1",
+    "token": "把 agent-wechat 的访问令牌填这里",
+    "accountId": "登录后在 agent-wechat 里看到的账号 id"
+  },
+  "onebot": {
+    "host": "127.0.0.1",
+    "port": 11229,
+    "accessToken": ""
+  },
+  "media": {
+    "host": "127.0.0.1",
+    "port": 11230,
+    "token": ""
+  },
+  "state": {
+    "cursorFile": "state/event-cursor.json"
+  },
+  "log": {
+    "level": "info"
+  }
+}
